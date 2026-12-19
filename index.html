@@ -1,538 +1,762 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Htet Htet Oo | Software Engineer</title>
-  
-  <!-- Tailwind + Lucide + Fonts -->
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <style>
-    * { box-sizing: border-box; cursor: url('assets/cursor/yellow-paw.png') 16 16, auto;}
-    
-    /* Animations */
-    @keyframes floatCat {0%,100%{transform:translateY(0) rotate(0);} 25%{transform:translateY(-18px) rotate(3deg);} 75%{transform:translateY(-8px) rotate(-2deg);} }
-    @keyframes wiggleTail { 0%,100%{transform:rotate(-10deg);} 50%{transform:rotate(10deg);} }
-    @keyframes blinkEyes { 0%,90%,100%{transform:scaleY(1);} 95%{transform:scaleY(0.1);} }
-    @keyframes slideUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
-    @keyframes popIn { 0%{opacity:0;transform:scale(0.5);} 70%{transform:scale(1.1);} 100%{opacity:1;transform:scale(1);} }
-    @keyframes rainbowNyan { 0%{background-position:0% 50%;} 100%{background-position:200% 50%;} }
-    @keyframes typing { 0%,100%{opacity:1;} 50%{opacity:0;} }
-    @keyframes laserDot { 0%{left:12%;top:28%;} 25%{left:72%;top:13%;} 50%{left:52%;top:58%;} 75%{left:22%;top:48%;} 100%{left:12%;top:28%;} }
-    @keyframes pawPrint { 0%{opacity:0;transform:scale(0.3) rotate(-20deg);} 50%{opacity:0.4;transform:scale(1) rotate(0);} 100%{opacity:0;transform:scale(0.8) rotate(10deg);} }
-    @keyframes wavePaw { 0% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(5px, -5px) rotate(15deg); } 50% { transform: translate(0px, -8px) rotate(5deg); } 75% { transform: translate(-3px, -3px) rotate(-5deg); } 100% { transform: translate(0, 0) rotate(0deg); }}
-  
-    .float-cat { animation: floatCat 4s ease-in-out infinite; }
-    .wiggle-tail { animation: wiggleTail 0.6s ease-in-out infinite; transform-origin: bottom left; }
-    .blink-eyes { animation: blinkEyes 4s ease-in-out infinite; transform-origin: center; }
-    .slide-up { animation: slideUp 0.8s ease-out forwards; }
-    .pop-in { animation: popIn 0.5s ease-out forwards; }
-    .nyan-bar { background: linear-gradient(90deg,#ff6b6b,#ffa500,#ffd93d,#6bcb77,#4d96ff,#9b59b6); background-size:200% 100%; animation: rainbowNyan 2s linear infinite; }
-    .skill-bar-inner { transition: width 1.5s cubic-bezier(0.25,0.46,0.45,0.94); }
-    
-    .project-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .project-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 10px 30px -10px rgba(255, 183, 77, 0.3); }
-    
-    .laser-dot { position:absolute; width:8px; height:8px; background:#ff3333; border-radius:50%; box-shadow:0 0 12px 4px rgba(255,50,50,0.6); animation: laserDot 8s ease-in-out infinite; pointer-events:none; z-index:5; }
-    
-    .section-reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease, transform 0.7s ease; }
-    .section-reveal.visible { opacity:1; transform:translateY(0); }
-    
-    .paw-trail { position:absolute; width:20px; height:20px; animation:pawPrint 3s ease-out forwards; pointer-events:none; }
-    
-    body { font-family: 'DM Sans', sans-serif; background:#0f0f1a; color:#e0e0e0; }
-    .font-mono-custom { font-family: 'Space Mono', monospace; }
-    
-    .group:hover .waving-paw { animation: wavePaw 0.8s ease-in-out forwards; transform-origin: center; }
-    .project-card svg { filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DCE3FA">
+<title>Portfolio | Htet Htet Oo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCE3FA;
+  --bg-soft:#D0DAF7;
+  --ink:#2C3150;
+  --muted:#5A6490;
+  --accent:#5B6BB5;
+  --accent-2:#C87B9E;
+  --card:rgba(255,255,255,.82);
+  --card-border:rgba(255,255,255,.94);
+  --line:rgba(91,107,181,.2);
+  --shadow:0 22px 60px rgba(55,70,135,.14);
+}
+body.dark{
+  --bg:#14172B;
+  --bg-soft:#1B203A;
+  --ink:#EDF1FF;
+  --muted:#A9B3D6;
+  --accent:#8EA2F0;
+  --accent-2:#E7B8CE;
+  --card:rgba(30,36,64,.86);
+  --card-border:rgba(142,162,240,.22);
+  --line:rgba(142,162,240,.2);
+  --shadow:0 22px 60px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  transition:background .6s ease, color .6s ease;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+
+/* ===== SUBTLE GLOBAL SPARKLES & FEW PETALS ===== */
+#global-particles{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.g-particle{position:absolute;border-radius:50%;animation:globalDrift var(--dur,20s) linear infinite;opacity:0}
+.g-particle.bubble{background:radial-gradient(circle at 30% 30%, #fff 0%, rgba(255,255,255,.55) 42%, rgba(196,218,255,.25) 72%, transparent 100%);box-shadow:0 0 10px rgba(200,220,255,.55)}
+.g-particle.petal{border-radius:60% 40% 60% 40% / 50% 60% 40% 50%;background:linear-gradient(135deg,#FFE5F1,#EAB6D2);box-shadow:0 0 6px rgba(234,182,210,.45)}
+.g-particle.spark{border-radius:0;background:transparent;color:#fff;font-size:14px;line-height:1;text-shadow:0 0 10px #fff, 0 0 20px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center}
+body.dark .g-particle.petal{background:linear-gradient(135deg,#D6B8F2,#8EA2F0)}
+body.dark .g-particle.bubble{background:radial-gradient(circle at 30% 30%, rgba(235,242,255,.7) 0%, rgba(142,162,240,.24) 52%, transparent 100%)}
+@keyframes globalDrift{
+  0%{transform:translate3d(0,25px,0) rotate(0deg) scale(.9);opacity:0}
+  15%{opacity:.75}
+  85%{opacity:.55}
+  100%{transform:translate3d(var(--drift,40px),-105vh,0) rotate(200deg) scale(1.02);opacity:0}
+}
+
+/* ===== FLOWER SHOWER ===== */
+#shower-layer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.shower-petal{
+  position:absolute;top:-40px;
+  border-radius:60% 40% 60% 40% / 50% 60% 40% 50%;
+  background:linear-gradient(135deg,#FFE5F1,#EAB6D2);
+  box-shadow:0 0 8px rgba(234,182,210,.5);
+  filter:drop-shadow(0 2px 4px rgba(139,98,166,.25));
+  animation:showerFall var(--dur,6s) linear forwards;
+  will-change:transform,opacity;
+}
+body.dark .shower-petal{background:linear-gradient(135deg,#D6B8F2,#8EA2F0)}
+@keyframes showerFall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg) scale(var(--scale,1));opacity:0}
+  10%{opacity:1}
+  50%{transform:translate3d(var(--sway, 40px), 50vh, 0) rotate(180deg) scale(var(--scale,1))}
+  90%{opacity:.9}
+  100%{transform:translate3d(calc(var(--sway, 40px) * -0.6), 108vh, 0) rotate(360deg) scale(var(--scale,1));opacity:0}
+}
+
+/* ===== HERO ===== */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#C9D0F5;isolation:isolate;z-index:2}
+.scene-stage{position:absolute;left:50%;top:50%;width:max(100vw, 177.78svh);height:max(100svh, 56.25vw);transform:translate(-50%,-50%);overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;transition:opacity .8s ease, filter .8s ease;user-select:none;-webkit-user-drag:none}
+.hero-img.night{opacity:0; filter:brightness(.85) saturate(.95)}
+body.dark .hero-img.night{opacity:1; filter:none}
+body.dark .hero-img.day{opacity:0}
+.hero-overlay-light{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.06) 0%, transparent 35%, rgba(30,40,80,.12) 100%)}
+body.dark .hero-overlay-light{background:linear-gradient(180deg, rgba(10,14,30,.35) 0%, transparent 35%, rgba(10,14,30,.5) 100%)}
+
+.hero-float{position:absolute;inset:0;z-index:12;pointer-events:none;overflow:hidden}
+.h-spark{position:absolute;color:#fff;font-size:20px;text-shadow:0 0 10px #fff, 0 0 22px rgba(255,255,255,.9);animation:floatTwinkle 5.5s ease-in-out infinite}
+.h-spark.s1{left:24%;top:18%}
+.h-spark.s2{right:12%;top:24%;animation-delay:-2s}
+.h-spark.s3{left:48%;bottom:18%;animation-delay:-3.5s}
+@keyframes floatTwinkle{0%,100%{transform:translateY(0) scale(.92) rotate(-6deg);opacity:.65}50%{transform:translateY(-12px) scale(1.15) rotate(8deg);opacity:.95}}
+.h-petal{position:absolute;top:-25px;width:12px;height:17px;background:linear-gradient(140deg,#fff8,#eaa9d2);border-radius:100% 0 100% 0;filter:drop-shadow(0 3px 5px rgba(139,98,166,.35));animation:fallPetal 13s linear infinite}
+.h-petal.p1{left:45%;animation-delay:0s}
+.h-petal.p2{left:80%;animation-delay:-5s}
+.h-petal.p3{left:20%;animation-delay:-9s}
+@keyframes fallPetal{0%{transform:translate3d(0,-20px,0) rotate(0);opacity:0}15%{opacity:.85}85%{opacity:.75}100%{transform:translate3d(60px,105vh,0) rotate(250deg);opacity:0}}
+
+/* Nav */
+.nav{position:absolute;z-index:20;top:20px;left:50%;transform:translateX(-50%);width:min(92%,1080px);display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 22px;border:1px solid rgba(255,255,255,.58);border-radius:50px;background:rgba(255,255,255,.48);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 32px rgba(50,60,120,.15)}
+body.dark .nav{background:rgba(24,28,52,.68);border-color:rgba(142,162,240,.25)}
+.brand{font:22px 'DM Serif Display',serif;color:#4A487A;text-decoration:none;white-space:nowrap}
+body.dark .brand{color:#EDF1FF}
+.navlinks{display:flex;gap:6px;align-items:center}
+.navlinks a,.theme{border:0;text-decoration:none;color:#4D5482;background:transparent;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:700;transition:.2s}
+body.dark .navlinks a,body.dark .theme{color:#D9E2FF}
+.navlinks a:hover,.theme:hover{background:rgba(255,255,255,.65);transform:translateY(-2px)}
+.theme{font-size:17px;padding:6px 11px}
+
+/* Hotspots */
+.hotspot{position:absolute;z-index:8;border:1px solid transparent;background:transparent;border-radius:18px;cursor:pointer;outline:0;padding:0;transition:background .25s, border .25s, box-shadow .25s, transform .25s}
+.hotspot:hover,.hotspot:focus-visible{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.92);box-shadow:0 0 0 4px rgba(255,255,255,.2), 0 0 26px rgba(255,255,255,.7);transform:scale(1.02)}
+.hotspot::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);padding:8px 13px;background:rgba(40,46,82,.92);color:#fff;border-radius:999px;white-space:nowrap;font-size:11px;opacity:0;pointer-events:none;transition:.22s;z-index:30}
+.hotspot:hover::after,.hotspot:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+
+.monitor{left:32.0%;top:18.8%;width:36.5%;height:40.5%}
+.vase{left:9.4%;top:20.2%;width:9.2%;height:47.5%}
+.astronaut{left:19.0%;top:39.8%;width:9.2%;height:29.5%}
+.mug{left:24.8%;top:60.8%;width:8.8%;height:18.5%}
+.keyboard{left:34.2%;top:71.8%;width:32.8%;height:14.2%}
+.mouse{left:69.6%;top:71.8%;width:8.8%;height:12.2%}
+.plant{left:68.8%;top:32.8%;width:14.8%;height:35.5%}
+.lamp{left:83.8%;top:45.2%;width:13.8%;height:29.5%}
+.notebook{left:80.2%;top:71.2%;width:18.2%;height:17.8%}
+.pad{left:11.2%;top:78.2%;width:16.8%;height:16.8%}
+
+.hint{position:absolute;z-index:14;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.6px;background:rgba(30,38,74,.38);backdrop-filter:blur(8px);padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+
+/* ===== SECTIONS ===== */
+.section{position:relative;z-index:2;padding:100px 6%;background:var(--bg);transition:background .6s ease}
+.section.alt{background:var(--bg-soft)}
+.wrap{max-width:1080px;margin:auto}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.section h2{font:clamp(34px,4.8vw,52px) 'DM Serif Display',serif;margin:6px 0;color:var(--ink);line-height:1.08}
+.section-head p{max-width:440px;color:var(--muted);line-height:1.8;font-size:14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:26px;box-shadow:var(--shadow);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .32s cubic-bezier(.16,1,.3,1), box-shadow .32s ease, border-color .3s;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card::after{content:'✿';position:absolute;right:18px;top:12px;font-size:32px;color:var(--accent-2);opacity:.22;transition:transform .45s ease, opacity .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 72px rgba(55,70,135,.22);border-color:var(--accent)}
+.card:hover::after{transform:rotate(35deg) scale(1.2);opacity:.38}
+.icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg, rgba(91,107,181,.15), rgba(200,123,158,.15));border:1px solid rgba(255,255,255,.7)}
+.card h3{font:23px 'DM Serif Display',serif;margin:13px 0 8px;color:var(--ink)}
+.card p{color:var(--muted);font-size:13px;line-height:1.75;margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+.tag{font-size:10px;font-weight:700;background:rgba(91,107,181,.14);color:var(--accent);padding:5px 10px;border-radius:999px}
+body.dark .tag{background:rgba(142,162,240,.16);color:var(--accent)}
+.card a{color:var(--accent);font-size:12.5px;font-weight:700;text-decoration:none;margin-top:auto;padding-top:14px;display:inline-block}
+.card a:hover{text-decoration:underline}
+
+.contact-panel{background:linear-gradient(120deg, rgba(91,107,181,.14), rgba(200,123,158,.16));border:1px solid var(--card-border);border-radius:30px;padding:46px;color:var(--ink);box-shadow:var(--shadow)}
+body.dark .contact-panel{background:linear-gradient(120deg, rgba(142,162,240,.12), rgba(200,123,158,.14))}
+.contact-panel h2{color:var(--ink);margin:6px 0 12px}
+.contact-panel p{color:var(--muted);line-height:1.8;font-size:14px;max-width:640px}
+.contact-panel a{color:var(--accent);font-weight:700;text-decoration:none}
+.contact-panel a:hover{text-decoration:underline}
+
+footer{text-align:center;padding:30px;background:var(--bg);color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+
+/* Section Modal */
+.modal-layer{position:fixed;inset:0;z-index:50;background:rgba(20,24,52,.55);backdrop-filter:blur(12px);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.32s}
+.modal-layer.open{opacity:1;visibility:visible}
+.modal{width:min(640px,100%);max-height:85vh;overflow:auto;border-radius:28px;background:var(--bg);border:1px solid var(--card-border);padding:34px;box-shadow:0 30px 100px rgba(10,14,35,.45);transform:translateY(22px) scale(.97);transition:.32s cubic-bezier(.16,1,.3,1)}
+.modal-layer.open .modal{transform:none}
+.modal-top{display:flex;justify-content:space-between;align-items:center}
+.modal h2{font:34px 'DM Serif Display',serif;margin:8px 0;color:var(--ink)}
+.close{border:0;background:var(--bg-soft);border-radius:50%;width:38px;height:38px;color:var(--accent);font-size:22px}
+.modal p{color:var(--muted);line-height:1.8;font-size:14px}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.mini{padding:16px;border-radius:18px;background:var(--bg-soft);border:1px solid var(--line)}
+.mini b{display:block;margin:6px 0;color:var(--ink)}
+.mini span{font-size:12px;color:var(--muted);line-height:1.6}
+.modal-cta{display:inline-block;margin-top:18px;background:var(--accent);color:#fff;padding:11px 18px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700}
+body.dark .modal-cta{color:#14172B}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease, transform .75s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+.toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,18px);background:rgba(40,46,82,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:12px;font-weight:600;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== PROJECT SHOWCASE (Back to side-by-side cards + auto-scroll preview) ===== */
+.project-list{display:flex;flex-direction:column;gap:36px}
+
+.showcase-card{
+  display:grid;
+  grid-template-columns:1.15fr 1fr;
+  gap:28px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease, border-color .3s;
+  align-items:center;
+}
+.showcase-card.reverse{grid-template-columns:1fr 1.15fr}
+.showcase-card.reverse .showcase-media{order:2}
+.showcase-card.reverse .showcase-body{order:1}
+
+.showcase-card:hover{
+  transform:translateY(-6px);
+  border-color:var(--accent);
+  box-shadow:0 28px 70px rgba(55,70,135,.22);
+}
+
+.showcase-media{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 12px 30px rgba(45,60,120,.16);
+  aspect-ratio:16 / 10;
+  cursor:zoom-in;
+}
+body.dark .showcase-media{background:#14172B;border-color:rgba(142,162,240,.25)}
+
+.showcase-scroll{
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color: rgba(91,107,181,.35) transparent;
+}
+.showcase-scroll::-webkit-scrollbar{width:6px}
+.showcase-scroll::-webkit-scrollbar-thumb{background:rgba(91,107,181,.35);border-radius:999px}
+
+.showcase-scroll img{
+  width:100%;
+  height:auto;
+  display:block;
+}
+
+.zoom-hint{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:rgba(40,46,82,.86);
+  color:#fff;
+  font-size:10.5px;
+  font-weight:700;
+  padding:6px 11px;
+  border-radius:999px;
+  backdrop-filter:blur(6px);
+  pointer-events:none;
+  opacity:.9;
+  transition:opacity .2s;
+  z-index:4;
+}
+.showcase-media:hover .zoom-hint{opacity:1}
+
+.showcase-body{display:flex;flex-direction:column;gap:10px}
+.showcase-body h3{font:28px 'DM Serif Display',serif;margin:2px 0 4px;color:var(--ink)}
+.showcase-body p{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0}
+.showcase-points{margin:8px 0 4px;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.showcase-points li{margin-bottom:4px}
+.showcase-links{display:flex;gap:12px;margin-top:8px}
+.btn-primary{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:10px 18px;border-radius:999px;transition:transform .2s ease, opacity .2s ease}
+.btn-primary:hover{transform:translateY(-2px);opacity:.92}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(14,18,40,.84);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:24px;opacity:0;visibility:hidden;transition:.3s;
+}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox-inner{
+  position:relative;max-width:min(1100px,95vw);max-height:90vh;width:100%;
+  background:var(--bg);border:1px solid var(--card-border);
+  border-radius:22px;padding:16px;
+  box-shadow:0 30px 100px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;
+  transform:translateY(20px) scale(.97);
+  transition:.32s cubic-bezier(.16,1,.3,1);
+}
+.lightbox.open .lightbox-inner{transform:none}
+.lightbox-bar{display:flex;justify-content:space-between;align-items:center;padding:0 6px 12px}
+.lightbox-title{font:18px 'DM Serif Display',serif;color:var(--ink)}
+.lightbox-close{border:0;background:var(--bg-soft);color:var(--accent);width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+.lightbox-scroll{overflow-y:auto;border-radius:14px;background:#fff;border:1px solid var(--line);max-height:78vh}
+.lightbox-scroll img{width:100%;height:auto;display:block}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:820px){
+  .nav{top:12px;width:95%;padding:8px 12px}
+  .brand{font-size:18px}
+  .navlinks a{font-size:10.5px;padding:8px 9px}
+  .navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}
+  .hint{font-size:8.5px;bottom:12px;letter-spacing:1px;padding:5px 12px}
+
+  .scene-stage{width:177.78svh;height:100svh;aspect-ratio:auto}
+
+  .grid{grid-template-columns:1fr}
+  .section{padding:70px 6%}
+  .section-head{display:block}
+  .section h2{font-size:34px}
+  .modal{padding:24px}
+  .modal-grid{grid-template-columns:1fr}
+  .contact-panel{padding:28px}
+
+  .showcase-card,
+  .showcase-card.reverse{
+    grid-template-columns:1fr;
+    padding:18px;
+  }
+  .showcase-card.reverse .showcase-media,
+  .showcase-card.reverse .showcase-body{order:initial}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
 </head>
-<body class="h-full overflow-x-hidden">
-  <div id="app-wrapper" class="w-full min-h-screen relative" style="background:#0f0f1a;">
-    
-    <!-- Floating paw prints (decor) -->
-    <div id="pawContainer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+<body>
 
-    <!-- NAVIGATION -->
-    <header class="fixed top-0 left-0 w-full z-50" style="background:rgba(15,15,26,0.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,183,77,0.15);">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#hero" class="flex items-center gap-2 text-xl font-bold font-mono-custom" style="color:#ffb74d;">
-          <span>HtetHtetOo</span>
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="#about" class="text-sm font-medium transition hover:opacity-80" style="color:#e0e0e0;">About</a>
-          <a href="#skills" class="text-sm font-medium transition hover:opacity-80" style="color:#e0e0e0;">Skills</a>
-          <a href="#projects" class="text-sm font-medium transition hover:opacity-80" style="color:#e0e0e0;">Projects</a>
-          <a href="#contact" class="text-sm font-medium transition hover:opacity-80" style="color:#e0e0e0;">Contact</a>
-        </div>
-        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg" style="color:#ffb74d;" aria-label="Toggle menu">
-          <i data-lucide="menu" style="width:24px;height:24px;"></i>
-        </button>
-      </nav>
-      
-      <!-- Mobile Menu -->
-      <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 flex flex-col gap-3">
-        <a href="#about" class="text-sm py-2" style="color:#e0e0e0;">About</a>
-        <a href="#skills" class="text-sm py-2" style="color:#e0e0e0;">Skills</a>
-        <a href="#projects" class="text-sm py-2" style="color:#e0e0e0;">Projects</a>
-        <a href="#contact" class="text-sm py-2" style="color:#e0e0e0;">Contact</a>
-      </div>
-    </header>
+<div id="global-particles" aria-hidden="true"></div>
+<div id="shower-layer" aria-hidden="true"></div>
 
-    <!-- LASER DOT (cat toy) -->
-    <div class="laser-dot" style="z-index:15;"></div>
+<section class="hero" id="home">
+  <div class="scene-stage">
+    <img class="hero-img day" src="assets/soft-bloom-day.png" alt="Soft Bloom 3D desk workspace in daylight">
+    <img class="hero-img night" src="assets/soft-bloom-night.png" alt="Soft Bloom 3D desk workspace at night">
+    <div class="hero-overlay-light"></div>
 
-    <!-- HERO Section -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-20 z-10">
-      <div class="max-w-5xl mx-auto flex flex-col lg:flex-row items-center gap-12 w-full">
-        <!-- Text -->
-        <div class="flex-1 text-center lg:text-left slide-up">
-          <p class="font-mono-custom text-sm mb-3 tracking-widest" style="color:#ffb74d;">HELLO, I'M</p>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight" style="color:#ffffff;">
-            Htet Htet <span style="color:#ffb74d;">Oo</span>
-          </h1>
-          <p class="text-lg sm:text-xl mb-4 max-w-lg mx-auto lg:mx-0" style="color:#a0a0b8;">
-            Software Engineering Graduate
-          </p>
-          <p class="text-sm mb-6 max-w-md mx-auto lg:mx-0" style="color:#b0b0d0;">
-            NCC Level 4 & 5 Diploma in Computing (Twinkle College)<br>
-            BEng (Hons) Software Engineering (University of Greater Manchester)
-          </p>
-          <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
-            <a href="#projects" class="px-6 py-3 rounded-full font-bold text-sm transition-all hover:scale-105" style="background:#ffb74d; color:#0f0f1a;">View Projects →</a>
-            <a href="#contact" class="px-6 py-3 rounded-full font-bold text-sm border-2 transition-all hover:scale-105" style="border-color:#ffb74d; color:#ffb74d;">Contact Me</a>
-            <!-- Optional: Add your CV PDF to your repo and link it here -->
-            <!-- <a href="assets/Htet_Htet_Oo_CV.pdf" download class="px-6 py-3 rounded-full font-bold text-sm border-2 transition-all hover:scale-105" style="border-color:#a0a0b8; color:#a0a0b8;">Download CV</a> -->
-          </div>
-        </div>
-        
-        <!-- Hero Cat SVG -->
-        <div class="flex-shrink-0 float-cat relative" style="width:280px;height:280px;">
-          <svg viewBox="0 0 200 200" width="280" height="280">
-            <ellipse cx="100" cy="130" rx="55" ry="45" fill="#ffb74d" />
-            <circle cx="100" cy="75" r="40" fill="#ffb74d" />
-            <polygon points="68,50 60,15 85,42" fill="#ffb74d" />
-            <polygon points="132,50 140,15 115,42" fill="#ffb74d" />
-            <polygon points="70,46 65,22 83,40" fill="#ff8a65" />
-            <polygon points="130,46 135,22 117,40" fill="#ff8a65" />
-            <g class="blink-eyes">
-              <ellipse cx="85" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-              <ellipse cx="115" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-              <circle cx="88" cy="69" r="3" fill="#fff" />
-              <circle cx="118" cy="69" r="3" fill="#fff" />
-            </g>
-            <ellipse cx="100" cy="83" rx="4" ry="3" fill="#ff8a65" />
-            <path d="M93,88 Q100,96 107,88" fill="none" stroke="#5d4037" stroke-width="1.5" />
-            <line x1="55" y1="78" x2="82" y2="80" stroke="#5d4037" stroke-width="1" />
-            <line x1="55" y1="85" x2="82" y2="84" stroke="#5d4037" stroke-width="1" />
-            <line x1="118" y1="80" x2="145" y2="78" stroke="#5d4037" stroke-width="1" />
-            <line x1="118" y1="84" x2="145" y2="85" stroke="#5d4037" stroke-width="1" />
-            <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-            <ellipse cx="125" cy="170" rx="14" ry="8" fill="#ffb74d" />
-            <rect x="60" y="165" width="80" height="5" rx="2" fill="#4a4a6a" />
-            <rect x="55" y="170" width="90" height="3" rx="1" fill="#3a3a5a" />
-            <g class="wiggle-tail">
-              <path d="M155,130 Q175,110 170,85 Q168,75 175,70" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round" />
-            </g>
-          </svg>
-        </div>
-      </div>
-      <!-- Scroll indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style="color:#a0a0b8;">
-        <span class="text-xs font-mono-custom">scroll</span>
-        <i data-lucide="chevron-down" style="width:20px;height:20px;" class="animate-bounce"></i>
-      </div>
-    </section>
+    <div class="hero-float" aria-hidden="true">
+      <span class="h-spark s1">✧</span>
+      <span class="h-spark s2">✦</span>
+      <span class="h-spark s3">✧</span>
+      <i class="h-petal p1"></i>
+      <i class="h-petal p2"></i>
+      <i class="h-petal p3"></i>
+    </div>
 
-    <!-- ABOUT ME -->
-    <section id="about" class="relative px-6 py-24 section-reveal z-10">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex items-center gap-3 mb-12">
-          <h2 class="text-3xl font-bold font-mono-custom" style="color:#ffffff;">about me</h2>
-          <div class="flex-1 h-px ml-4" style="background:linear-gradient(90deg,#ffb74d,transparent);"></div>
-        </div>
-        
-        <div class="flex flex-col lg:flex-row gap-10 items-start">
-          <!-- Education card -->
-          <div class="flex-shrink-0 rounded-2xl p-1 relative" style="background:linear-gradient(135deg,#ffb74d,#ff8a65);">
-            <div class="rounded-xl p-5" style="background:#1a1a2e; width:280px;">
-              <p class="font-mono-custom text-xs mb-1 mt-2" style="color:#ffb74d;">Twinkle College (NCC)</p>
-              <p class="text-sm font-bold" style="color:#fff;">Level 4 & 5 Diploma in Computing</p>
-              <p class="font-mono-custom text-xs mb-1 mt-3" style="color:#ffb74d;">University of Greater Manchester</p>
-              <p class="text-sm font-bold" style="color:#fff;">BEng (Hons) Software Engineering</p>
-              <div class="border-t border-dashed my-3" style="border-color:#ffb74d40;"></div>
-              <p class="text-xs flex items-center gap-1"><span>Burmese (native)</span> <span class="opacity-50">|</span> <span>English (intermediate)</span></p>
-              <p class="text-xs mt-2" style="color:#c0c0e0;">📘 Let's Learn Programming:<br>Flutter & Python OOP</p>
-              <div class="mt-3 nyan-bar rounded-full" style="height:4px;"></div>
-              <p class="text-[10px] mt-3 opacity-70">+959780759264<br>htethtetoo2270@gmail.com</p>
-            </div>
-          </div>
-          
-          <!-- Profile summary -->
-          <div class="flex-1">
-            <p class="text-base leading-relaxed mb-6" style="color:#c0c0d8;">
-              I am a final year software engineering student focusing on full-stack development and enterprise architecture. My goal is to become a proficient software developer, contributing to meaningful projects that make a positive impact on society. I have hands-on experience building secure, database-driven web applications using PHP, MySQL, and modern frontend frameworks.
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div class="rounded-xl p-3 text-center" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.2);">
-                <p class="text-xl font-bold font-mono-custom" style="color:#ffb74d;">NCC</p>
-                <p class="text-xs mt-1" style="color:#a0a0b8;">L4 + L5</p>
-              </div>
-              <div class="rounded-xl p-3 text-center" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.2);">
-                <p class="text-xl font-bold font-mono-custom" style="color:#ffb74d;">BEng</p>
-                <p class="text-xs mt-1" style="color:#a0a0b8;">Final Year</p>
-              </div>
-              <div class="rounded-xl p-3 text-center" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.2);">
-                <p class="text-xl font-bold font-mono-custom" style="color:#ffb74d;">PHP</p>
-                <p class="text-xs mt-1" style="color:#a0a0b8;">Full-Stack</p>
-              </div>
-              <div class="rounded-xl p-3 text-center" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.2);">
-                <p class="text-xl font-bold font-mono-custom" style="color:#ffb74d;">Agile</p>
-                <p class="text-xs mt-1" style="color:#a0a0b8;">Scrum / Jira</p>
-              </div>
-            </div>
-            <!-- Contact quick -->
-            <div class="flex flex-wrap gap-4 mt-4 text-sm" style="color:#a0a0b8;">
-              <span class="flex items-center gap-1"><i data-lucide="phone" width="14"></i> +959780759264</span>
-              <a href="mailto:htethtetoo2270@gmail.com" class="flex items-center gap-1 hover:opacity-80"><i data-lucide="mail" width="14"></i> htethtetoo2270@gmail.com</a>
-              <span class="flex items-center gap-1"><i data-lucide="map-pin" width="14"></i> Yangon, Myanmar</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="relative px-6 py-24 section-reveal z-10">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex items-center gap-3 mb-12">
-          <h2 class="text-3xl font-bold font-mono-custom" style="color:#fff;">skills</h2>
-          <div class="flex-1 h-px ml-4" style="background:linear-gradient(90deg,#ffb74d,transparent);"></div>
-        </div>
-        
-        <div class="grid md:grid-cols-2 gap-6">
-          <!-- Tech Skills -->
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">HTML / CSS</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="90"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">JavaScript</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="75"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">PHP / MySQL</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="85"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">Flutter</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="60"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">Agile / Scrum</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="80"></div></div>
-          </div>
-          
-          <!-- Soft Skills -->
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">Problem Solving</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="85"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">Teamwork</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="90"></div></div>
-          </div>
-          <div class="rounded-xl p-5" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.15);">
-            <div class="flex justify-between mb-2"><span class="font-mono-custom text-sm font-bold" style="color:#fff;">Active Listening</span></div>
-            <div class="rounded-full overflow-hidden h-2 bg-[#2a2a3e]"><div class="skill-bar-inner nyan-bar h-full rounded-full" data-width="85"></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="relative px-6 py-24 section-reveal z-10">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex items-center gap-3 mb-12">
-          <h2 class="text-3xl font-bold font-mono-custom" style="color:#fff;">projects</h2>
-          <div class="flex-1 h-px ml-4" style="background:linear-gradient(90deg,#ffb74d,transparent);"></div>
-        </div>
-        
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Project 1: BookMyHotel -->
-          <div class="project-card rounded-2xl overflow-hidden group flex flex-col" style="background:#1a1a2e; border:2px solid #ffb74d;">
-            <a href="https://github.com/jinjin2270/bookmyhotel/" target="_blank" class="block flex-grow">
-              <div class="h-40 flex items-center justify-center relative" style="background-color: #0f0f1a;">
-                <svg width="110" height="110" viewBox="0 0 200 200" class="transition-transform duration-300 group-hover:scale-105">
-                  <ellipse cx="100" cy="130" rx="55" ry="45" fill="#ffb74d" />
-                  <circle cx="100" cy="75" r="40" fill="#ffb74d" />
-                  <polygon points="68,50 60,15 85,42" fill="#ffb74d" />
-                  <polygon points="132,50 140,15 115,42" fill="#ffb74d" />
-                  <polygon points="70,46 65,22 83,40" fill="#ff8a65" />
-                  <polygon points="130,46 135,22 117,40" fill="#ff8a65" />
-                  <g class="blink-eyes">
-                    <ellipse cx="85" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <ellipse cx="115" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <circle cx="88" cy="69" r="3" fill="#fff" />
-                    <circle cx="118" cy="69" r="3" fill="#fff" />
-                  </g>
-                  <circle cx="85" cy="72" r="13" fill="none" stroke="#e0e0e0" stroke-width="2" />
-                  <circle cx="115" cy="72" r="13" fill="none" stroke="#e0e0e0" stroke-width="2" />
-                  <line x1="98" y1="72" x2="102" y2="72" stroke="#e0e0e0" stroke-width="2" />
-                  <ellipse cx="100" cy="83" rx="4" ry="3" fill="#ff8a65" />
-                  <path d="M93,88 Q100,96 107,88" fill="none" stroke="#5d4037" stroke-width="1.5" />
-                  <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <ellipse cx="125" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <rect x="60" y="165" width="80" height="5" rx="2" fill="#4a4a6a" />
-                  <rect x="55" y="170" width="90" height="3" rx="1" fill="#3a3a5a" />
-                  <g class="wiggle-tail">
-                    <path d="M155,130 Q175,110 170,85 Q168,75 175,70" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round" />
-                  </g>
-                  <g class="waving-paw">
-                    <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  </g>
-                </svg>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all flex items-end justify-center pb-2">
-                  <span class="text-xs font-mono-custom px-2 py-1 rounded-full bg-[#ffb74d] text-[#0f0f1a] opacity-0 group-hover:opacity-100 transition-opacity">view code →</span>
-                </div>
-              </div>
-              <div class="p-5">
-                <h3 class="font-bold text-lg mb-2" style="color:#fff;">BookMyHotel</h3>
-                <p class="text-sm mb-4" style="color:#a0a0b8;">Multi-hotel booking system with real-time analytics, secure payments, and MVC architecture.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">PHP</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">MySQL</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">Bootstrap</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Project 2: CampusConnect -->
-          <div class="project-card rounded-2xl overflow-hidden group flex flex-col" style="background:#1a1a2e; border:2px solid #ffb74d;">
-            <a href="https://github.com/jinjin2270/CampusConnect" target="_blank" class="block flex-grow">
-              <div class="h-40 flex items-center justify-center relative" style="background-color: #0f0f1a;">
-                <svg width="110" height="110" viewBox="0 0 200 200" class="transition-transform duration-300 group-hover:scale-105">
-                  <ellipse cx="100" cy="130" rx="55" ry="45" fill="#ffb74d" />
-                  <circle cx="100" cy="75" r="40" fill="#ffb74d" />
-                  <polygon points="68,50 60,15 85,42" fill="#ffb74d" />
-                  <polygon points="132,50 140,15 115,42" fill="#ffb74d" />
-                  <polygon points="70,46 65,22 83,40" fill="#ff8a65" />
-                  <polygon points="130,46 135,22 117,40" fill="#ff8a65" />
-                  <g class="blink-eyes">
-                    <ellipse cx="85" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <ellipse cx="115" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <circle cx="88" cy="69" r="3" fill="#fff" />
-                    <circle cx="118" cy="69" r="3" fill="#fff" />
-                  </g>
-                  <ellipse cx="100" cy="83" rx="4" ry="3" fill="#ff8a65" />
-                  <path d="M93,88 Q100,96 107,88" fill="none" stroke="#5d4037" stroke-width="1.5" />
-                  <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <ellipse cx="125" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <rect x="60" y="165" width="80" height="5" rx="2" fill="#4a4a6a" />
-                  <rect x="55" y="170" width="90" height="3" rx="1" fill="#3a3a5a" />
-                  <g class="wiggle-tail">
-                    <path d="M155,130 Q175,110 170,85 Q168,75 175,70" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round" />
-                  </g>
-                  <rect x="140" y="50" width="20" height="20" rx="2" fill="#4a4a6a" />
-                  <rect x="145" y="55" width="5" height="5" fill="#fff" />
-                  <rect x="150" y="60" width="5" height="5" fill="#fff" />
-                  <rect x="145" y="60" width="5" height="5" fill="#a0a0b8" />
-                  <g class="waving-paw">
-                    <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  </g>
-                </svg>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all flex items-end justify-center pb-2">
-                  <span class="text-xs font-mono-custom px-2 py-1 rounded-full bg-[#ffb74d] text-[#0f0f1a] opacity-0 group-hover:opacity-100 transition-opacity">view code →</span>
-                </div>
-              </div>
-              <div class="p-5">
-                <h3 class="font-bold text-lg mb-2" style="color:#fff;">CampusConnect</h3>
-                <p class="text-sm mb-4" style="color:#a0a0b8;">Student club management system with QR code attendance tracking and role-based dashboards.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">PHP</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">MySQL</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">JS</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Project 3: FUTURE Blog -->
-          <div class="project-card rounded-2xl overflow-hidden group flex flex-col" style="background:#1a1a2e; border:2px solid #ffb74d;">
-            <a href="https://github.com/jinjin2270/PHP_website2" target="_blank" class="block flex-grow">
-              <div class="h-40 flex items-center justify-center relative" style="background-color: #0f0f1a;">
-                <svg width="110" height="110" viewBox="0 0 200 200" class="transition-transform duration-300 group-hover:scale-105">
-                  <ellipse cx="100" cy="130" rx="55" ry="45" fill="#ffb74d" />
-                  <circle cx="100" cy="75" r="40" fill="#ffb74d" />
-                  <polygon points="68,50 60,15 85,42" fill="#ffb74d" />
-                  <polygon points="132,50 140,15 115,42" fill="#ffb74d" />
-                  <polygon points="70,46 65,22 83,40" fill="#ff8a65" />
-                  <polygon points="130,46 135,22 117,40" fill="#ff8a65" />
-                  <g class="blink-eyes">
-                    <ellipse cx="85" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <ellipse cx="115" cy="72" rx="8" ry="9" fill="#1a1a2e" />
-                    <circle cx="88" cy="69" r="3" fill="#fff" />
-                    <circle cx="118" cy="69" r="3" fill="#fff" />
-                  </g>
-                  <circle cx="85" cy="72" r="13" fill="none" stroke="#e0e0e0" stroke-width="2" />
-                  <circle cx="115" cy="72" r="13" fill="none" stroke="#e0e0e0" stroke-width="2" />
-                  <line x1="98" y1="72" x2="102" y2="72" stroke="#e0e0e0" stroke-width="2" />
-                  <ellipse cx="100" cy="83" rx="4" ry="3" fill="#ff8a65" />
-                  <path d="M93,88 Q100,96 107,88" fill="none" stroke="#5d4037" stroke-width="1.5" />
-                  <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <ellipse cx="125" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  <rect x="60" y="165" width="80" height="5" rx="2" fill="#4a4a6a" />
-                  <rect x="55" y="170" width="90" height="3" rx="1" fill="#3a3a5a" />
-                  <g class="wiggle-tail">
-                    <path d="M155,130 Q175,110 170,85 Q168,75 175,70" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round" />
-                  </g>
-                  <rect x="140" y="50" width="25" height="8" rx="2" fill="#4a4a6a" transform="rotate(15 140 50)" />
-                  <polygon points="165,55 170,45 172,48 167,58" fill="#e0e0e0" transform="rotate(15 165 55)" />
-                  <g class="waving-paw">
-                    <ellipse cx="75" cy="170" rx="14" ry="8" fill="#ffb74d" />
-                  </g>
-                </svg>
-                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all flex items-end justify-center pb-2">
-                  <span class="text-xs font-mono-custom px-2 py-1 rounded-full bg-[#ffb74d] text-[#0f0f1a] opacity-0 group-hover:opacity-100 transition-opacity">view code →</span>
-                </div>
-              </div>
-              <div class="p-5">
-                <h3 class="font-bold text-lg mb-2" style="color:#fff;">FUTURE Blog</h3>
-                <p class="text-sm mb-4" style="color:#a0a0b8;">Interactive blogging platform with AJAX comments, admin approval workflows, and premium subscriptions.</p>
-                <div class="flex flex-wrap gap-2 mt-auto">
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">PHP</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">MySQL</span>
-                  <span class="px-2 py-1 rounded text-xs font-mono-custom" style="background:rgba(255,183,77,0.15); color:#ffb74d;">AJAX</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-        </div>
-        
-        <!-- Certificates -->
-        <div class="mt-8 rounded-xl p-5" style="background:#1a1a2e; border:1px dashed #ffb74d60;">
-          <div class="flex items-center gap-4">
-            <span style="font-size:2rem;">📜</span>
-            <div>
-              <h4 class="font-bold" style="color:#ffb74d;">Let's Learn Programming</h4>
-              <p class="text-sm" style="color:#b0b0d0;">Certificate: Flutter App Development (Basic) · Certificate: Python OOP Programming</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="relative px-6 py-24 section-reveal z-10">
-      <div class="max-w-5xl mx-auto">
-        <div class="flex items-center gap-3 mb-12">
-          <h2 class="text-3xl font-bold font-mono-custom" style="color:#fff;">contact</h2>
-          <div class="flex-1 h-px ml-4" style="background:linear-gradient(90deg,#ffb74d,transparent);"></div>
-        </div>
-        
-        <div class="flex flex-col md:flex-row gap-10 items-start">
-          <!-- Left side -->
-          <div class="flex-1 rounded-2xl p-6" style="background:#1a1a2e; border:1px solid rgba(255,183,77,0.2);">
-            <p class="font-mono-custom text-sm mb-3" style="color:#ffb74d;">📇 Contact & Verification</p>
-            <p class="text-sm mb-2" style="color:#c0c0d8;">
-              <span class="font-bold">📞 +959 780 759264</span>
-            </p>
-            <p class="text-sm mb-2">
-              <a href="mailto:htethtetoo2270@gmail.com" class="text-sm hover:opacity-80" style="color:#e0e0e0;">✉️ htethtetoo2270@gmail.com</a>
-            </p>
-            <p class="text-sm mb-2" style="color:#e0e0e0;">📍 Yangon, Myanmar</p>
-            <div class="border-t border-dashed my-4" style="border-color:#ffb74d40;"></div>
-            <p class="text-xs" style="color:#a0a0b8;">Available for full-time roles <p>
-            <div class="mt-4 flex items-center gap-2">
-              <span class="text-sm font-bold" style="color:#ffb74d;">Htet Htet Oo</span>
-              <span class="text-sm opacity-70">, Software Engineer</span>
-            </div>
-          </div>
-          
-          <!-- Right side -->
-          <div class="flex-1 flex flex-col gap-5 pt-2">
-            <a href="mailto:htethtetoo2270@gmail.com" class="flex items-center gap-3 hover:opacity-80 transition">
-              <i data-lucide="mail" style="color:#ffb74d;" width="20"></i>
-              <span class="text-sm" style="color:#e0e0e0;">htethtetoo2270@gmail.com</span>
-            </a>
-            <a href="tel:+959780759264" class="flex items-center gap-3 hover:opacity-80 transition">
-              <i data-lucide="phone" style="color:#ffb74d;" width="20"></i>
-              <span class="text-sm" style="color:#e0e0e0;">+959 780 759264</span>
-            </a>
-            <a href="https://github.com/jinjin2270" target="_blank" class="flex items-center gap-3 hover:opacity-80 transition">
-              <i data-lucide="github" style="color:#ffb74d;" width="20"></i>
-              <span class="text-sm" style="color:#e0e0e0;">github.com/jinjin2270</span>
-            </a>
-            <a href="https://www.linkedin.com/in/htet-htet-oo-3329523b7/" target="_blank" class="flex items-center gap-3 hover:opacity-80 transition">
-              <i data-lucide="linkedin" style="color:#ffb74d;" width="20"></i>
-              <span class="text-sm" style="color:#e0e0e0;">www.linkedin.com/in/htet-htet-oo</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="text-center py-8 text-xs opacity-50 font-mono-custom" style="color:#a0a0b8;">
-      © 2026 Htet Htet Oo · Built with 🐾 & Tailwind CSS
-    </footer>
+    <button class="hotspot monitor" data-open="about" data-tip="Meet the developer" aria-label="About Me"></button>
+    <button class="hotspot vase" data-action="petals" data-tip="Flower shower" aria-label="Flower shower"></button>
+    <button class="hotspot astronaut" data-open="about" data-tip="Say hello ♡" aria-label="Say hello"></button>
+    <button class="hotspot mug" data-open="skills" data-tip="Daily brew & skills" aria-label="Skills"></button>
+    <button class="hotspot keyboard" data-open="projects" data-tip="Explore projects" aria-label="Projects"></button>
+    <button class="hotspot mouse" data-open="contact" data-tip="Let's connect" aria-label="Contact"></button>
+    <button class="hotspot plant" data-open="skills" data-tip="Growing skills" aria-label="Growing skills"></button>
+    <button class="hotspot lamp" data-action="lamp" data-tip="Toggle day / night" aria-label="Toggle lighting"></button>
+    <button class="hotspot notebook" data-open="projects" data-tip="Book of ideas" aria-label="Projects"></button>
+    <button class="hotspot pad" data-open="about" data-tip="Notes & ideas" aria-label="Notes"></button>
   </div>
 
-  <!-- Scripts -->
-  <script>
-    (function() {
-      // Mobile Menu
-      const btn = document.getElementById('mobileMenuBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      if (btn && mobileMenu) {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          mobileMenu.classList.toggle('hidden');
-        });
-      }
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#home">HtetHtet.Oo ✿</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme" id="theme" aria-label="Toggle day and night">☾</button>
+  </nav>
 
-      // Section Reveal on Scroll
-      const sections = document.querySelectorAll('.section-reveal');
-      function checkReveal() {
-        const winH = window.innerHeight;
-        sections.forEach(sec => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top < winH * 0.85 && rect.bottom > 0) sec.classList.add('visible');
-        });
-      }
-      window.addEventListener('scroll', checkReveal);
-      checkReveal();
+  <div class="hint">✧ CLICK THE DESK OBJECTS · TOGGLE DAY / NIGHT ✧</div>
+</section>
 
-      // Skill Bars
-      const skillBars = document.querySelectorAll('.skill-bar-inner');
-      skillBars.forEach(bar => {
-        const w = bar.getAttribute('data-width');
-        if (w) bar.style.width = w + '%';
-      });
+<section class="section" id="about">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div>
+        <span class="kicker">01 / A LITTLE INTRODUCTION</span>
+        <h2>Behind the blooms ♡</h2>
+      </div>
+      <p>I'm Htet Htet Oo, a final-year BEng (Hons) Software Engineering student who enjoys combining clean engineering, thoughtful design, and imaginative digital experiences.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="icon">🎓</span><h3>My journey</h3><p>NCC Level 4 &amp; 5 Diploma in Computing at Twinkle College, now completing BEng (Hons) Software Engineering at the University of Greater Manchester.</p></article>
+      <article class="card"><span class="icon">✧</span><h3>What I love</h3><p>Full-stack web development, relational database design, mobile apps with Flutter, and crafting soft, intuitive user interfaces.</p></article>
+      <article class="card"><span class="icon">🌱</span><h3>Always growing</h3><p>Agile teamwork, clean architecture, and turning real requirements into reliable, maintainable software.</p></article>
+    </div>
+  </div>
+</section>
 
-      // Lucide Icons
-      if (typeof lucide !== 'undefined') lucide.createIcons();
+<section class="section alt" id="skills">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div><span class="kicker">02 / MY TOOLKIT</span><h2>Things I'm growing</h2></div>
+      <p>Technologies and practices I use across academic and personal projects.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><span class="icon">🎨</span><h3>Frontend</h3><p>HTML5, CSS3, JavaScript, Bootstrap 5, Tailwind CSS, responsive UI design.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+      <article class="card"><span class="icon">⚙️</span><h3>Backend</h3><p>PHP 8 (Custom MVC), PDO Prepared Statements, Session Auth, AJAX.</p><div class="tags"><span class="tag">PHP</span><span class="tag">MVC</span><span class="tag">PDO</span></div></article>
+      <article class="card"><span class="icon">🗄️</span><h3>Database &amp; Tools</h3><p>MySQL, Git, GitHub, XAMPP, Jira, Zephyr.</p><div class="tags"><span class="tag">MySQL</span><span class="tag">Git</span><span class="tag">Jira</span></div></article>
+    </div>
+  </div>
+</section>
 
-      // Paw Print Trail
-      const pawContainer = document.getElementById('pawContainer');
-      if (pawContainer) {
-        setInterval(() => {
-          const paw = document.createElement('div');
-          paw.className = 'paw-trail';
-          paw.style.left = Math.random() * 100 + '%';
-          paw.style.top = Math.random() * 100 + '%';
-          paw.style.background = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23ffb74d\' opacity=\'0.3\'%3E%3Ccircle cx=\'7\' cy=\'14\' r=\'3\'/%3E%3Ccircle cx=\'17\' cy=\'14\' r=\'3\'/%3E%3Ccircle cx=\'12\' cy=\'8\' r=\'3\'/%3E%3Ccircle cx=\'5\' cy=\'8\' r=\'2.5\'/%3E%3Ccircle cx=\'19\' cy=\'8\' r=\'2.5\'/%3E%3C/svg%3E") center/contain no-repeat';
-          pawContainer.appendChild(paw);
-          setTimeout(() => paw.remove(), 2000);
-        }, 1700);
-      }
-    })();
-  </script>
+<section class="section" id="projects">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div>
+        <span class="kicker">03 / SELECTED WORK</span>
+        <h2>Things I've built ✿</h2>
+      </div>
+      <p>Full-stack PHP &amp; MySQL applications with secure authentication, relational database design, and responsive interfaces. Hover to preview scroll · click to expand.</p>
+    </div>
+
+    <div class="project-list">
+
+      <!-- 01: BookMyHotel -->
+      <article class="showcase-card">
+        <div class="showcase-media" data-lightbox="assets/projects/bookmyhotel-home.png" data-title="BookMyHotel.com — Full Page">
+          <div class="showcase-scroll">
+            <img src="assets/projects/bookmyhotel-home.png" alt="BookMyHotel homepage with search bar and featured hotels">
+          </div>
+          <span class="zoom-hint">Hover scroll · Click to expand ⤢</span>
+        </div>
+        <div class="showcase-body">
+          <span class="kicker">01 / CAPSTONE PROJECT · 2026</span>
+          <h3>BookMyHotel.com</h3>
+          <p>Multi-hotel booking platform across Asia &amp; Europe featuring real-time availability checking, promotion engine, payment simulation, and an admin analytics dashboard (Revenue, Room Nights, ADR).</p>
+          <ul class="showcase-points">
+            <li>Custom MVC architecture with PDO prepared statements &amp; bcrypt hashing</li>
+            <li>Normalized 8-table relational MySQL schema with foreign keys</li>
+            <li>Role-based admin CRUD for hotels, rooms, promotions &amp; reviews</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">PHP 8</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Bootstrap 5</span>
+            <span class="tag">MVC</span>
+            <span class="tag">Jira / Zephyr</span>
+          </div>
+          <div class="showcase-links">
+            <a class="btn-primary" href="https://github.com/jinjin2270/bookmyhotel/" target="_blank" rel="noopener">GitHub Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02: CampusConnect -->
+      <article class="showcase-card reverse">
+        <div class="showcase-media" data-lightbox="assets/projects/campusconnect-home.png" data-title="CampusConnect — Full Page">
+          <div class="showcase-scroll">
+            <img src="assets/projects/campusconnect-home.png" alt="CampusConnect student club and event platform">
+          </div>
+          <span class="zoom-hint">Hover scroll · Click to expand ⤢</span>
+        </div>
+        <div class="showcase-body">
+          <span class="kicker">02 / ACADEMIC PROJECT · 2026</span>
+          <h3>CampusConnect</h3>
+          <p>Student club and event management platform with dedicated dashboards for Students, Club Officers, and Admins, plus QR-code event attendance tracking.</p>
+          <ul class="showcase-points">
+            <li>Dynamic QR code generation &amp; HTML5 camera attendance scanning</li>
+            <li>Backend enforcement of "1 Student = 1 Club" membership rule</li>
+            <li>Session-based authentication &amp; officer role-upgrade workflow</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">phpqrcode</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+          <div class="showcase-links">
+            <a class="btn-primary" href="https://github.com/jinjin2270/CampusConnect" target="_blank" rel="noopener">GitHub Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03: FUTURE Blog -->
+      <article class="showcase-card">
+        <div class="showcase-media" data-lightbox="assets/projects/future-blog-home.png" data-title="FUTURE Blog — Full Page">
+          <div class="showcase-scroll">
+            <img src="assets/projects/future-blog-home.png" alt="FUTURE Blog platform homepage">
+          </div>
+          <span class="zoom-hint">Hover scroll · Click to expand ⤢</span>
+        </div>
+        <div class="showcase-body">
+          <span class="kicker">03 / ACADEMIC PROJECT · 2025</span>
+          <h3>FUTURE Blog Platform</h3>
+          <p>Role-based blogging and publishing platform with admin post approval, AJAX commenting/liking, category discovery, and premium subscription simulation.</p>
+          <ul class="showcase-points">
+            <li>Guest / Registered User / Admin role permissions</li>
+            <li>AJAX interactions for likes, comments, and filtering without reloads</li>
+            <li>Many-to-many database schema with transaction handling</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">AJAX</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Agile</span>
+          </div>
+          <div class="showcase-links">
+            <a class="btn-primary" href="https://github.com/jinjin2270/PHP_website2" target="_blank" rel="noopener">GitHub Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04: FoodFusion -->
+      <article class="showcase-card reverse">
+        <div class="showcase-media" data-lightbox="assets/projects/foodfusion-home.png" data-title="FoodFusion — Full Page">
+          <div class="showcase-scroll">
+            <img src="assets/projects/foodfusion-home.png" alt="FoodFusion culinary community platform homepage">
+          </div>
+          <span class="zoom-hint">Hover scroll · Click to expand ⤢</span>
+        </div>
+        <div class="showcase-body">
+          <span class="kicker">04 / ACADEMIC PROJECT · 2025</span>
+          <h3>FoodFusion — Culinary Community</h3>
+          <p>Full-stack recipe sharing and culinary community platform with AJAX authentication, community cookbook feed, likes, comments, and recipe discovery filters.</p>
+          <ul class="showcase-points">
+            <li>AJAX login/registration with account lockout protection after failed attempts</li>
+            <li>Community posts with image upload, live preview, likes &amp; comments</li>
+            <li>Dynamic recipe search &amp; filtering by cuisine, diet, and difficulty</li>
+            <li>Cookie consent + newsletter + contact form backend integration</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">AJAX</span>
+            <span class="tag">CSS3</span>
+          </div>
+          <div class="showcase-links">
+            <a class="btn-primary" href="https://github.com/jinjin2270/PHP_website" target="_blank" rel="noopener">GitHub Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="contact">
+  <div class="wrap reveal">
+    <div class="contact-panel">
+      <span class="kicker">04 / SAY HELLO</span>
+      <h2>Let's grow something together.</h2>
+      <p>Thanks for spending a little time in my world.</p>
+      <p>
+        <a href="mailto:htethtetoo2270@gmail.com">htethtetoo2270@gmail.com</a> ·
+        <a href="https://github.com/jinjin2270" target="_blank" rel="noopener">GitHub ↗</a> ·
+        <a href="https://www.linkedin.com/in/htet-htet-oo-3329523b7/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Htet Htet Oo · Portfolio ✿</footer>
+
+<div class="modal-layer" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-top">
+      <span class="kicker" id="modalKicker">DISCOVER Portfolio</span>
+      <button class="close" id="close" aria-label="Close">×</button>
+    </div>
+    <h2 id="modalTitle">Hello there ♡</h2>
+    <p id="modalText"></p>
+    <div class="modal-grid" id="modalGrid"></div>
+    <a class="modal-cta" id="modalCta" href="#about">Explore this section ↗</a>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span class="lightbox-title" id="lightboxTitle">Project Preview</span>
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">×</button>
+    </div>
+    <div class="lightbox-scroll">
+      <img id="lightboxImg" src="" alt="Full project screenshot">
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">A little magic ✨</div>
+
+<script>
+/* Subtle whole-page particles */
+(function initGlobalParticles(){
+  const layer = document.getElementById('global-particles');
+  const items = ['spark','spark','spark','bubble','bubble','bubble','petal','petal','spark','bubble','petal','spark','bubble','petal'];
+  items.forEach((type, i) => {
+    const el = document.createElement('span');
+    el.className = 'g-particle ' + type;
+    if (type === 'spark') {
+      el.textContent = i % 2 ? '✧' : '✦';
+    } else {
+      const size = type === 'petal' ? (7 + Math.random() * 6) : (6 + Math.random() * 8);
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+    }
+    el.style.left = (Math.random() * 100) + '%';
+    el.style.bottom = (-15 - Math.random() * 20) + '%';
+    el.style.setProperty('--dur', (18 + Math.random() * 10) + 's');
+    el.style.setProperty('--drift', ((Math.random() - 0.5) * 70) + 'px');
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    layer.appendChild(el);
+  });
+})();
+
+/* Section modals */
+const modal = document.getElementById('modal');
+const content = {
+  about: {
+    k: 'A LITTLE INTRODUCTION',
+    title: "Hello, I'm Htet Htet Oo ♡",
+    text: "I'm a final-year BEng (Hons) Software Engineering student at the University of Greater Manchester, passionate about clean backend architecture, thoughtful UI design, and meaningful digital experiences.",
+    cards: [['🎓','Education','NCC L4 & L5 Diploma · BEng (Hons) Software Engineering'],['♡','Interests','Full-stack PHP/MySQL · UI/UX · Flutter · Agile']],
+    target: '#about'
+  },
+  skills: {
+    k: 'MY CREATIVE TOOLKIT',
+    title: 'Skills & Technologies ✧',
+    text: 'A growing toolkit spanning frontend, backend, databases, and Agile delivery.',
+    cards: [['🎨','Frontend','HTML5 · CSS3 · JavaScript · Bootstrap 5'],['⚙️','Backend','PHP 8 (MVC) · PDO · Sessions · AJAX'],['🗄️','Database','MySQL'],['🛠️','Tools & QA','Git · GitHub · Jira · Zephyr']],
+    target: '#skills'
+  },
+  projects: {
+    k: 'THE PROJECT NOTEBOOK',
+    title: "A few things I've built ✿",
+    text: 'Full-stack academic and capstone projects covering hotel booking, student clubs, interactive blogging, and culinary community.',
+    cards: [
+      ['🏨','BookMyHotel','Multi-hotel booking · PHP · MySQL · MVC'],
+      ['🎓','CampusConnect','Student clubs & QR attendance · PHP · MySQL'],
+      ['✎','FUTURE Blog','AJAX comments & premium subscriptions · PHP'],
+      ['🍳','FoodFusion','Culinary community & recipes · PHP · AJAX']
+    ],
+    target: '#projects'
+  },
+  contact: {
+    k: 'LET’S CONNECT',
+    title: 'Come say hello ♡',
+    text: 'Open to graduate software engineering roles, internships, and creative collaboration.',
+    cards: [['✉','Email','htethtetoo2270@gmail.com'],['⌘','GitHub','github.com/jinjin2270']],
+    target: '#contact'
+  }
+};
+
+function openPanel(key){
+  const d = content[key];
+  if(!d) return;
+  document.getElementById('modalKicker').textContent = d.k;
+  document.getElementById('modalTitle').textContent = d.title;
+  document.getElementById('modalText').textContent = d.text;
+  document.getElementById('modalGrid').innerHTML = d.cards.map(c => `<div class="mini"><b>${c[0]} ${c[1]}</b><span>${c[2]}</span></div>`).join('');
+  document.getElementById('modalCta').href = d.target;
+  modal.classList.add('open');
+}
+function closePanel(){ modal.classList.remove('open'); }
+
+document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openPanel(el.dataset.open)));
+document.getElementById('close').addEventListener('click', closePanel);
+modal.addEventListener('click', e => { if(e.target === modal) closePanel(); });
+document.getElementById('modalCta').addEventListener('click', closePanel);
+
+/* Lightbox */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxTitle = document.getElementById('lightboxTitle');
+
+document.querySelectorAll('[data-lightbox]').forEach(el => {
+  el.addEventListener('click', () => {
+    lightboxImg.src = el.dataset.lightbox;
+    lightboxTitle.textContent = el.dataset.title || 'Project Preview';
+    lightbox.classList.add('open');
+  });
+});
+function closeLightbox(){ lightbox.classList.remove('open'); }
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closePanel(); closeLightbox(); } });
+
+/* Toast + theme */
+const toast = document.getElementById('toast');
+function notify(t){
+  toast.textContent = t;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1600);
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.contains('dark');
+  document.getElementById('theme').textContent = isDark ? '☀' : '☾';
+  notify(isDark ? 'Moonlight mode on ☾' : 'Daylight mode on ☀');
+}
+document.getElementById('theme').addEventListener('click', toggleTheme);
+document.querySelector('[data-action="lamp"]').addEventListener('click', toggleTheme);
+
+/* Flower shower */
+document.querySelector('[data-action="petals"]').addEventListener('click', () => {
+  const layer = document.getElementById('shower-layer');
+  const total = 32;
+  for (let i = 0; i < total; i++) {
+    const p = document.createElement('span');
+    p.className = 'shower-petal';
+    const size = 10 + Math.random() * 12;
+    p.style.width = size + 'px';
+    p.style.height = (size * 1.35) + 'px';
+    p.style.left = (Math.random() * 98) + '%';
+    p.style.setProperty('--dur', (4.5 + Math.random() * 3.5) + 's');
+    p.style.setProperty('--sway', ((Math.random() - 0.5) * 160) + 'px');
+    p.style.setProperty('--scale', (0.8 + Math.random() * 0.5).toFixed(2));
+    p.style.animationDelay = (Math.random() * 1.8) + 's';
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 9500);
+  }
+  notify('A little flower shower ✿');
+});
+
+/* Auto-scroll preview inside showcase cards */
+document.querySelectorAll('.showcase-media').forEach(media => {
+  const scroller = media.querySelector('.showcase-scroll');
+  if(!scroller) return;
+  let rafId = null;
+  let startTime = null;
+  const duration = 9000;
+
+  function step(ts){
+    if(!startTime) startTime = ts;
+    const progress = ((ts - startTime) % (duration * 2)) / duration;
+    const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+    if(maxScroll > 10){
+      const t = progress <= 1 ? progress : 2 - progress;
+      scroller.scrollTop = maxScroll * t;
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  media.addEventListener('mouseenter', () => {
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if(scroller.scrollHeight > scroller.clientHeight + 10){
+      startTime = null;
+      rafId = requestAnimationFrame(step);
+    }
+  });
+
+  media.addEventListener('mouseleave', () => {
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
